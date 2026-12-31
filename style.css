@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6e7, #fff0f5, #ffe5ec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: #75445b;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 600px;
+  background: rgba(255,255,255,0.94);
+  padding: 30px;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px rgba(255,105,150,0.2);
+  text-align: center;
+  margin: 25px 0;
+}
+
+h1 {
+  color: #ff5c93;
+  font-size: 30px;
+}
+
+h2 {
+  color: #ff6b9d;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+button {
+  background: #ff74a4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: #ff4081;
+  transform: scale(1.06);
+}
+
+button:disabled {
+  background: #e4bdcc;
+  cursor: not-allowed;
+}
+
+.progress {
+  width: 100%;
+  height: 9px;
+  background: #ffe1eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 10%;
+  background: #ff74a4;
+  transition: width 0.4s;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #ba8299;
+}
+
+.navigation {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card {
+  background: #fff0f5;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 20px;
+}
+
+.big-emoji {
+  font-size: 85px;
+  animation: bounce 2s infinite;
+}
+
+.envelope {
+  font-size: 110px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+.wanted {
+  border: 5px dashed #ff91b5;
+  padding: 20px;
+  border-radius: 15px;
+  background: #fff3e8;
+}
+
+.error-box {
+  background: #252536;
+  color: #ff9fc2;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: left;
+  font-family: monospace;
+}
+
+.heart-game {
+  min-height: 180px;
+  background: #fff0f6;
+  border-radius: 20px;
+  padding: 15px;
+}
+
+.heart {
+  font-size: 35px;
+  background: transparent;
+  padding: 8px;
+  animation: bounce 1.5s infinite;
+}
+
+.heart:hover {
+  background: transparent;
+}
+
+.secret {
+  cursor: pointer;
+  color: #ffc4d8;
+  font-size: 13px;
+}
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.5;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+  z-index: 10;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.6; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 11px 16px;
+  }
+}
+/* FIX OVERSIZED SUSPECT PHOTO */
+
+.suspect-reveal {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.suspect-photo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 180px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 15px;
+    border: 4px solid #ff74a4;
+    box-sizing: border-box;
+}
+
+.suspect-reveal[hidden] {
+    display: none;
+}
